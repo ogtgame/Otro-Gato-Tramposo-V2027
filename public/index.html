@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Otro Gato Tramposo. Un juego de cartas de humor negro para mayores de 18. Armá tu mesa, desafiá a un amigo o probá el mazo al azar.">
+  <meta property="og:title" content="O.G.T. · Otro Gato Tramposo">
+  <meta property="og:description" content="Una carta negra, tus peores ideas y un gato que juega sucio.">
+  <meta name="google-site-verification" content="3a5iT9gjiq6szcvZriXbv04wLueDMZ2sLmlX22amiCk">
+  <title>O.G.T. · Otro Gato Tramposo</title>
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="age-locked">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-claw" viewBox="0 0 32 32"><path fill="currentColor" d="M2 27 8 14 20 2l-8 13 2-1zm8 2 6-15L28 1 20 16l2-1zm8 1 6-14 8-10-4 12 2-2z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" fill="none"><path d="m10 34-5 1-4-25 22-4 1 4"/><rect x="12" y="8" width="29" height="36" rx="3" transform="rotate(7 26 26)"/></g><use href="#i-claw" x="14" y="14" width="23" height="23"/></symbol>
+  <symbol id="i-duel" viewBox="0 0 48 48"><path fill="#ffd48b" stroke="currentColor" stroke-width="1.5" d="m9 23 3-13L43 3l-5 11-21 19z"/><path fill="#15100c" d="m20 12 5-5-4 12-3 3zm7-2 6-5-6 13-3 3zm7-2 5-3-6 11-3 2z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="m5 23 15 15m-9-9-8 9 4 4 9-9M2 39l4 4"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 48 48"><g transform="rotate(-10 24 24)" stroke="currentColor" stroke-width="2.5" fill="none"><path d="m8 15 1-11 11 8m8 0 12-8-1 12"/><rect x="6" y="12" width="35" height="31" rx="6"/></g><use href="#i-claw" x="12" y="18" width="22" height="20"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1c0-6 12-6 12 0v1m1-14c4 0 4 6 0 6m2 3q4 .5 3.5 5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zm12-1q4 4 0 8m3-11q7 7 0 14"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1zm0 0v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</svg>
+<dialog id="age" open autofocus aria-label="Verificación de edad">
+  <div class="agegate-container">
+    <div class="agegate-logo" role="img" aria-label="O.G.T. — Otro Gato Tramposo"></div>
+    <div class="agegate-buttons">
+      <button id="adult">Tengo 18 años o más - Entrar</button>
+      <button id="minor">Soy menor de 18 años - Salir</button>
+    </div>
+    <p class="agegate-terms">Al acceder usted acepta nuestros<br><a href="terminos.html">Términos y condiciones</a></p>
+  </div>
+</dialog>
+<div id="game-shell" inert>
+<header class="mast"><div class="wrap mast-inner">
+  <button class="wordmark" id="home" aria-label="O.G.T., ir al inicio"><span class="logo-tile"><svg><use href="#i-claw"/></svg></span>O.G.T.</button>
+  <nav><button id="open-rules" class="nav-btn"><svg><use href="#i-book"/></svg> Cómo jugar</button><span class="nav-line"></span><button class="sound" id="sound" aria-label="Silenciar efectos" aria-pressed="false"><svg><use href="#i-sound"/></svg></button></nav>
+</div></header>
+<main class="wrap">
+<section id="menu" class="screen">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1 aria-label="Otro Gato Tramposo"><span class="hero-letters">O.G.<em>T</em>.</span><span class="hero-name">Otro Gato Tramposo</span></h1>
+      <p>Una carta negra, tus peores ideas y un gato que juega sucio.</p>
+      <button class="join-code-btn" type="button" id="open-join" data-join><svg aria-hidden="true"><use href="#i-people"/></svg>Unirme con código<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg class="hero-scratch"><use href="#i-claw"/></svg><img class="hero-cat" src="img/gato.webp" alt="" fetchpriority="high">
+      <div class="alert-stamp"><b>Alerta</b><strong>Humor<br>negro</strong><em>18+</em></div>
+    </div>
+  </div>
+  <div class="section-title"><h2>Elegí cómo jugar</h2><div class="divider"></div><svg aria-hidden="true"><use href="#i-claw"/></svg></div>
+  <div class="mode-grid">
+    <button class="mode classic" data-mode="classic"><span class="mode-meta"><span class="mode-icon"><svg><use href="#i-cards"/></svg></span><span class="tag">3–8 JUGADORES</span></span><strong>Mesa clásica</strong><span class="desc">Completá la frase. La respuesta que más haga reír al juez gana.</span><span class="mode-action">Crear mesa <svg><use href="#i-arrow"/></svg></span></button>
+    <button class="mode duel" data-mode="duel"><span class="mode-meta"><span class="mode-icon"><svg><use href="#i-duel"/></svg></span><span class="tag">2 JUGADORES</span></span><strong>Duelo de gatos</strong><span class="desc">Tu rival juega una respuesta y el gato cuela otra. ¿Las distinguís?</span><span class="mode-action">Armar duelo <svg><use href="#i-arrow"/></svg></span></button>
+    <button class="mode draw" data-mode="draw"><span class="mode-meta"><span class="mode-icon"><svg><use href="#i-dice"/></svg></span><span class="tag">JUEGO LIBRE</span></span><strong>Mazo al azar</strong><span class="desc">Sacá una negra y sus blancas. Dejá que la suerte arme la frase.</span><span class="mode-action">Sacar cartas <svg><use href="#i-arrow"/></svg></span></button>
+  </div>
+</section>
+<section id="setup" class="screen panel" hidden>
+  <button class="back to-menu">← Volver</button><div class="eyebrow" id="setup-tag"></div><h2 id="setup-title"></h2><p id="setup-desc" class="intro"></p>
+  <button class="join-code-btn" type="button" data-join><svg aria-hidden="true"><use href="#i-people"/></svg>Unirme con código<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <form id="create-form"><label for="host-name">Tu apodo</label><input id="host-name" placeholder="¿Cómo te dicen?" maxlength="20" autocomplete="nickname" required>
+  <fieldset><legend>Puntos para ganar</legend><div class="choices" id="targets"></div></fieldset>
+  <fieldset id="capacity"><legend>Lugares en la mesa</legend><div class="choices" id="limits"></div></fieldset>
+  <fieldset><legend>Expansiones</legend><div id="expansions" class="expansion-list"></div></fieldset>
+  <button class="primary" id="create-btn">Crear sala →</button></form>
+</section>
+<section id="join" class="screen panel" hidden><button class="back to-menu">← Volver</button><div class="eyebrow">Mesa online</div><h2>Unirme a una sala</h2><form id="join-form"><label for="join-name">Tu apodo</label><input id="join-name" placeholder="¿Cómo te dicen?" maxlength="20" required autocomplete="nickname"><label for="room-code">Código de sala</label><input id="room-code" class="code-input" placeholder="A1B2" maxlength="4" minlength="4" required autocapitalize="characters" spellcheck="false"><button class="primary">Entrar a la mesa →</button></form></section>
+<section id="lobby" class="screen panel" hidden><button class="back leave">← Salir de la sala</button><div class="eyebrow" id="lobby-mode"></div><h2>La mesa está armada.</h2><p class="intro">Pasales el código o el enlace a tus amigos.</p><div class="ticket"><div><small>CÓDIGO DE SALA</small><strong id="lobby-code"></strong></div><button class="secondary" id="copy">Copiar enlace</button></div><h3 id="lobby-count"></h3><ul id="players" class="roster"></ul><p id="lobby-wait" class="hint" role="status"></p><button id="start" class="primary" hidden>Repartir cartas →</button></section>
+<section id="table" class="screen table" hidden><div class="table-head"><div><div class="eyebrow" id="table-mode"></div><h2 id="round"></h2></div><div class="table-tools"><button class="back leave">Salir de la mesa</button><span class="deck" aria-hidden="true" id="table-deck"><svg><use href="#i-claw"/></svg></span></div></div><div id="scores" class="scores"></div><div class="countdown"><div><span id="timer-bar"></span></div><b id="seconds"></b></div>
+  <article class="question" id="prompt-card"><div class="paper-label"><svg><use href="#i-claw"/></svg> Carta negra</div><p id="prompt"></p><small id="required"></small></article>
+  <div id="turn-content"></div>
+</section>
+<section id="result" class="screen panel" hidden><div class="eyebrow" id="result-kicker"></div><h2 id="winner"></h2><p class="intro" id="result-note"></p><article class="question"><div class="paper-label"><svg><use href="#i-claw"/></svg> La jugada</div><p id="filled"></p></article><div id="answers"></div><h3>Puntajes</h3><ol id="ranking" class="roster"></ol><button class="primary" id="advance"></button><p id="result-wait" class="hint"></p><button class="back leave">Volver al inicio</button></section>
+<section id="draw" class="screen panel draw-panel" hidden>
+  <button class="back to-menu">← Volver</button><div class="eyebrow">Juego libre</div><h2>Mazo al azar</h2>
+  <p class="intro">Tocá primero el mazo negro. Después, sacá las blancas de a una.</p>
+  <div class="piles">
+    <button class="pile" id="draw-black" aria-label="Sacar carta negra"><span>O.G.T.</span><svg><use href="#i-claw"/></svg><b>Mazo negro</b></button>
+    <button class="pile light" id="draw-white" aria-label="Sacar carta blanca" disabled><span>O.G.T.</span><svg><use href="#i-claw"/></svg><b>Mazo blanco</b></button>
+  </div>
+  <p id="draw-status" class="draw-status" role="status">Tocá el mazo negro para empezar.</p>
+  <div id="draw-cards" aria-live="polite"></div>
+  <fieldset class="draw-expansion-options">
+    <legend>Expansiones</legend>
+    <div id="draw-expansions" class="expansion-list"></div>
+    <p class="hint">Los cambios se mezclan con el mazo base en la próxima tirada.</p>
+  </fieldset>
+  <button class="join-code-btn" type="button" data-join><svg aria-hidden="true"><use href="#i-people"/></svg>Unirme con código<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</section>
+</main>
+<footer class="wrap"><div><svg><use href="#i-claw"/></svg><b>O.G.T.</b><span>Humor negro · +18</span></div><div><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></div></footer>
+</div>
+
+<dialog id="rules"><div class="dialog-body"><button class="back dismiss">← Cerrar</button><h2>Cómo jugar</h2><div class="rule"><h3>Mesa clásica</h3><p>El juez lee la negra. Los demás eligen de su mano una blanca por espacio, en orden. Si es una pregunta abierta, juegan una. El juez premia la respuesta más graciosa con un punto.</p></div><div class="rule"><h3>Duelo de gatos</h3><p>Uno juega sus blancas. El gato agrega otra combinación al azar. El juez intenta reconocer la del rival: si acierta, gana un punto. Si elige al gato, el punto es del rival.</p></div><div class="rule"><h3>Turnos y victoria</h3><p>El juez rota cada ronda. Hay 60 segundos para jugar y otros 60 para elegir. Al vencer el tiempo, el mazo elige al azar. Gana quien llega primero a la meta de puntos.</p></div><div class="rule"><h3>Mazo al azar</h3><p>Tocá el mazo negro para descubrir la consigna. Sacá una carta del blanco por cada espacio. Cuando la frase esté completa, tocá el negro para otra tirada.</p></div></div></dialog>
+<dialog id="exit"><div class="dialog-body"><h2>¿Dejás la mesa?</h2><p>Si hay una partida en curso, los demás volverán a la sala.</p><button class="primary dismiss">Seguir jugando</button><button id="leave-confirm" class="secondary">Salir de la sala</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

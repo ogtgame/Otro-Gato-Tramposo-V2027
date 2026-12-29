@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Contacto — O.G.T.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="info.css">
+</head>
+<body class="info-page"><main class="info-sheet">
+
+  <div class="logo">O.G.<span>T</span>.</div>
+  <div class="subtitle">OTRO GATO TRAMPOSO</div>
+
+  <h1>Contacto</h1>
+  <p class="description">¿Tenés alguna pregunta, sugerencia o encontraste un bug? Mandanos un mensaje y te respondemos a la brevedad.</p>
+
+  <form id="contact-form" onsubmit="handleSubmit(event)">
+
+    <div class="form-group">
+      <label for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Cómo te llamás" required maxlength="60" autocomplete="name" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Tu email</label>
+      <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email" />
+    </div>
+
+    <div class="form-group">
+      <label for="asunto">Asunto</label>
+      <select id="asunto">
+        <option value="bug">🐛 Reportar un bug</option>
+        <option value="sugerencia">💡 Sugerencia o idea</option>
+        <option value="contenido">🃏 Proponer cartas nuevas</option>
+        <option value="privacidad">🔒 Consulta sobre privacidad</option>
+        <option value="otro">📩 Otro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" placeholder="Contanos qué pasó o qué tenés en mente..." required maxlength="1000"></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Continuar por correo</button>
+
+    <div class="success-msg" id="success-msg">
+      Completá el envío desde tu aplicación de correo.
+    </div>
+
+  </form>
+
+  <div class="contact-info">
+    <div class="contact-info-title">La comunidad de O.G.T.</div>
+    <p><a href="https://instagram.com/ogt.juego">Instagram</a> · <a href="https://tiktok.com/@ogt.juego">TikTok</a> · <a href="https://discord.gg/GFDS9F7xvC">Discord</a></p>
+    <p><a href="mailto:otrogatotramposo@gmail.com">otrogatotramposo@gmail.com</a></p>
+    <div class="contact-item">
+      <span>📋</span>
+      <span><a href="privacidad.html">Política de Privacidad</a></span>
+    </div>
+    <div class="contact-item">
+      <span>📄</span>
+      <span><a href="terminos.html">Términos y Condiciones</a></span>
+    </div>
+  </div>
+
+  <a class="back-btn" href="/">← Volver al juego</a>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const nombre  = document.getElementById('nombre').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const asunto  = document.getElementById('asunto').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      // Armar mailto como fallback simple
+      const subject = encodeURIComponent(`OGT Contacto: ${asunto} — ${nombre}`);
+      const body    = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\nAsunto: ${asunto}\n\n${mensaje}`);
+      window.location.href = `mailto:otrogatotramposo@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('success-msg').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+
+</main></body>
+</html>

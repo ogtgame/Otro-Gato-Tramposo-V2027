@@ -1,0 +1,6 @@
+.info-sheet{max-width:680px;margin:28px auto;padding:28px 24px;background:#151413;border:1px solid var(--line);border-radius:15px}
+.info-sheet .logo{font:italic 800 40px/1 var(--display)}.info-sheet .subtitle{font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--muted);margin:.5em 0 2em}
+.info-sheet h1{font-size:clamp(40px,7vw,54px);line-height:1.03}.info-sheet h2{font-size:26px;line-height:1.2;margin:1em 0 .3em}.info-sheet p{margin:.65em 0}.info-sheet .back-btn{display:inline-block;margin-top:2em}
+.info-sheet label{display:block;margin:8px 0 4px}.info-sheet :is(select,textarea){width:100%;border:1px solid #97a194;border-radius:7px;padding:10px;background:#141312;color:var(--ink);font:inherit}.info-sheet textarea{min-height:100px}
+.btn-submit{border:1px solid #f5b841;border-radius:7px;background:var(--gold);color:#15110d;font-weight:700;padding:12px}.success-msg{display:none}.contact-info{margin-top:24px}.contact-info-title{font-weight:700}.info-sheet ul{padding-inline-start:22px}
+@media(max-width:700px){.info-sheet{margin:12px}}
